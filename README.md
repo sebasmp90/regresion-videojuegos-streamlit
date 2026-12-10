@@ -6,6 +6,8 @@ Aplicación web en **Streamlit** que estima cuánto invertirá un cliente en una
 
 **Stack:** Python · pandas · scikit-learn · Streamlit
 
+![La app con el perfil de ejemplo: 20 años, Fifa, Play Station, hombre, consumidor habitual; predicciones de 310, 310 y 242](img/app.png)
+
 ---
 
 ## Cómo funciona
@@ -72,10 +74,11 @@ La app se abre en `http://localhost:8501`.
 |---|---|
 | [`app.py`](app.py) | Aplicación Streamlit: formulario, preparación de datos y predicción |
 | [`modelo.pkl`](modelo.pkl) | Modelos entrenados, escalador y lista de columnas |
-| [`requirements.txt`](requirements.txt) | Dependencias |
+| [`requirements.txt`](requirements.txt) | Dependencias (scikit-learn fijado en 1.6.1, la versión con que se guardó el modelo) |
+| [`img/`](img/) | Captura de la app |
 
 ## Limitaciones y mejoras posibles
 
 - **Entrenamiento no incluido:** el entrenamiento y la evaluación se hicieron en un notebook aparte (Google Colab) que no está en el repositorio, así que aquí no se reportan métricas.
 - **Sobreajuste:** un árbol sin `max_depth` y un KNN con `k = 1` son propensos a sobreajustar. Ajustar estos hiperparámetros con validación cruzada debería hacer las predicciones más estables.
-- **Formato del modelo:** el `.pkl` depende de la versión de scikit-learn con que se guardó. Fijar las versiones en `requirements.txt` evitaría incompatibilidades.
+- **Formato del modelo:** el `.pkl` se guardó con scikit-learn 1.6.1 y no carga con versiones más nuevas, por eso esa versión queda fijada en `requirements.txt`. Una alternativa más robusta sería reentrenar y guardar el modelo junto con el script de entrenamiento.
